@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liveeeg"
+version = "0.1.0"
+description = "Open-source EEG viewer with a user-defined USB/serial packet format"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["PySide6>=6.5", "pyqtgraph>=0.13.3", "numpy>=1.24", "scipy>=1.10", "pyserial>=3.5"]
+
+[project.scripts]
+liveeeg = "liveeeg.app:main"
+
+[tool.setuptools.packages.find]
+include = ["liveeeg*"]
+
+[tool.setuptools.package-data]
+liveeeg = ["profiles/*.json"]
